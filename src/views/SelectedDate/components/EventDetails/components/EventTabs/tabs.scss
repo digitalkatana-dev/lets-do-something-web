@@ -1,0 +1,42 @@
+#event-tabs {
+  height: inherit;
+  display: flex;
+  flex-direction: column;
+
+  .label-container {
+    height: fit-content;
+  }
+
+  .tab-container {
+    height: inherit;
+    display: flex;
+    flex-direction: column;
+    // background-color: orange;
+
+    .panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      //   background-color: dodgerblue;
+
+      .detail-form,
+      .invite-tab {
+        min-height: calc(596.5px - 48px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px;
+        padding-bottom: 0;
+        gap: 10px;
+      }
+
+      .invite-tab {
+        .guest-list-container {
+          flex: 1;
+          overflow: hidden;
+          overflow-y: scroll;
+        }
+      }
+    }
+  }
+}

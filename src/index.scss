@@ -1,84 +1,360 @@
 :root {
-	--background-primary: #fffffe;
-	--background-secondary: #1e2025;
-	--txt-primary: #16161a;
-	--txt-secondary: #f5f5f5;
-	--brand: rgb(51, 100, 138);
-	--brand-shadow: rgba(51, 100, 138, 0.2);
-	--brand-alt: #7d67cb;
-	--brand-alt-shadow: rgba(125, 103, 203, 0.2);
-	--border: #72757e;
-	--heading: whitesmoke;
-	--paragraph: #94a1b2;
-	--highlight: #2cb67d;
-	--highlight-shadow: rgba(44, 182, 125, 0.2);
-	--muted: rgba(255, 255, 255, 0.34);
-	--muted-shadow: rgba(255, 255, 255, 0.06);
-	--reply: #4fc4cf;
-	--reply-shadow: rgba(79, 196, 207, 0.2);
-	--hover: #86ba90;
-	--elevation: 0px 6px 6px -3px rgba(0, 0, 0, 0.2),
-		0px 10px 14px 1px rgba(0, 0, 0, 0.14), 0px 4px 18px 3px rgba(0, 0, 0, 0.12);
-	--spacing: 15px;
-	--error: crimson;
+  --brand: rgb(51, 100, 138);
+  --brand-shadow: rgba(51, 100, 138, 0.2);
+  /* backgrounds */
+  --bg-base: #fffffe;
+  --bg-card: #f2f2f0;
+  --bg-elevated: #e8e8e6;
+  --bg-overlay: rgba(15, 14, 23, 0.4);
+  --bg-heading: rgba(0, 0, 0, 0.8);
+  /* text */
+  --text-primary: #0f0e17;
+  --text-secondary: #2e2f3e;
+  --text-muted: #a7a9be;
+  --text-disabled: #c8c9d4;
+  --text-on-accent: #fffffe;
+  /* headlines */
+  --text-headline: #0f0e17;
+  --text-subheadline: #2e2f3e;
+  /* borders & outlines */
+  --border: #d0d1dc;
+  --border-hover: #a7a9be;
+  --border-focus: #ff8906;
+  --border-accent: #ff8906;
+  /* interactive */
+  --accent: #ff8906;
+  --accent-hover: #e67a00;
+  --accent-muted: #fff3e0;
+  --link: #ff8906;
+  --link-hover: #e67a00;
+  --highlight: #fff3e0;
+  /* buttons */
+  --btn-bg: #ff8906;
+  --btn-bg-hover: #e67a00;
+  --btn-border: #e67a00;
+  --btn-text: #fffffe;
+  --btn-ghost-bg: transparent;
+  --btn-ghost-border: #2e2f3e;
+  --btn-ghost-text: #2e2f3e;
+  /* states */
+  --hide: #808080;
+  --focus: #ff8906;
+  --hover-bg: rgba(255, 137, 6, 0.08);
+  --error: #dc143c;
+  --error-muted: #fce8ec;
+  --warning: #ff8906;
+  --success: #3d9970;
+  --success-muted: #e8f5f0;
+  /* decorative */
+  --color-a: #ff8906;
+  --color-b: #f25f4c;
+  --color-c: #e53170;
+  --icon: #2e2f3e;
+  --icon-active: #ff8906;
+  --scrollbar: #d0d1dc;
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --elevation:
+    0px 6px 6px -3px rgba(0, 0, 0, 0.2), 0px 10px 14px 1px rgba(0, 0, 0, 0.14),
+    0px 4px 18px 3px rgba(0, 0, 0, 0.12);
+  --elevation-1:
+    rgba(0, 0, 0, 0.2) 0px 2px 1px -1px, rgba(0, 0, 0, 0.14) 0px 1px 1px 0px,
+    rgba(0, 0, 0, 0.12) 0px 1px 3px 0px;
+  --elevation-2:
+    rgba(0, 0, 0, 0.2) 0px 3px 1px -2px, rgba(0, 0, 0, 0.14) 0px 2px 2px 0px,
+    rgba(0, 0, 0, 0.12) 0px 1px 5px 0px;
+  --elevation-3:
+    rgba(0, 0, 0, 0.2) 0px 3px 3px -2px, rgba(0, 0, 0, 0.14) 0px 3px 4px 0px,
+    rgba(0, 0, 0, 0.12) 0px 1px 8px 0px;
+  --elevation-4:
+    rgba(0, 0, 0, 0.2) 0px 2px 4px -1px, rgba(0, 0, 0, 0.14) 0px 4px 5px 0px,
+    rgba(0, 0, 0, 0.12) 0px 1px 10px 0px;
+  --elevation-5:
+    rgba(0, 0, 0, 0.2) 0px 3px 5px -1px, rgba(0, 0, 0, 0.14) 0px 5px 8px 0px,
+    rgba(0, 0, 0, 0.12) 0px 1px 14px 0px;
+  --elevation-6:
+    rgba(0, 0, 0, 0.2) 0px 3px 5px -1px, rgba(0, 0, 0, 0.14) 0px 6px 10px 0px,
+    rgba(0, 0, 0, 0.12) 0px 1px 18px 0px;
+  --elevation-7:
+    rgba(0, 0, 0, 0.2) 0px 4px 5px -2px, rgba(0, 0, 0, 0.14) 0px 7px 10px 1px,
+    rgba(0, 0, 0, 0.12) 0px 2px 16px 1px;
+  --elevation-8:
+    rgba(0, 0, 0, 0.2) 0px 5px 5px -3px, rgba(0, 0, 0, 0.14) 0px 8px 10px 1px,
+    rgba(0, 0, 0, 0.12) 0px 3px 14px 2px;
+  --elevation-9:
+    rgba(0, 0, 0, 0.2) 0px 5px 6px -3px, rgba(0, 0, 0, 0.14) 0px 9px 12px 1px,
+    rgba(0, 0, 0, 0.12) 0px 3px 16px 2px;
+  --elevation-10:
+    rgba(0, 0, 0, 0.2) 0px 6px 6px -3px, rgba(0, 0, 0, 0.14) 0px 10px 14px 1px,
+    rgba(0, 0, 0, 0.12) 0px 4px 18px 3px;
+  --elevation-11:
+    rgba(0, 0, 0, 0.2) 0px 6px 7px -4px, rgba(0, 0, 0, 0.14) 0px 11px 15px 1px,
+    rgba(0, 0, 0, 0.12) 0px 4px 20px 3px;
+  --elevation-12:
+    rgba(0, 0, 0, 0.2) 0px 7px 8px -4px, rgba(0, 0, 0, 0.14) 0px 12px 17px 2px,
+    rgba(0, 0, 0, 0.12) 0px 5px 22px 4px;
+  --elevation-13:
+    rgba(0, 0, 0, 0.2) 0px 7px 8px -4px, rgba(0, 0, 0, 0.14) 0px 13px 19px 2px,
+    rgba(0, 0, 0, 0.12) 0px 5px 24px 4px;
+  --elevation-14:
+    rgba(0, 0, 0, 0.2) 0px 7px 9px -4px, rgba(0, 0, 0, 0.14) 0px 14px 21px 2px,
+    rgba(0, 0, 0, 0.12) 0px 5px 26px 4px;
+  --elevation-15:
+    rgba(0, 0, 0, 0.2) 0px 8px 9px -5px, rgba(0, 0, 0, 0.14) 0px 15px 22px 2px,
+    rgba(0, 0, 0, 0.12) 0px 6px 28px 5px;
+  --elevation-16:
+    rgba(0, 0, 0, 0.2) 0px 8px 10px -5px, rgba(0, 0, 0, 0.14) 0px 16px 24px 2px,
+    rgba(0, 0, 0, 0.12) 0px 6px 30px 5px;
+  --elevation-17:
+    rgba(0, 0, 0, 0.2) 0px 8px 11px -5px, rgba(0, 0, 0, 0.14) 0px 17px 26px 2px,
+    rgba(0, 0, 0, 0.12) 0px 6px 32px 5px;
+  --elevation-18:
+    rgba(0, 0, 0, 0.2) 0px 9px 11px -5px, rgba(0, 0, 0, 0.14) 0px 18px 28px 2px,
+    rgba(0, 0, 0, 0.12) 0px 7px 34px 6px;
+  --elevation-19:
+    rgba(0, 0, 0, 0.2) 0px 9px 12px -6px, rgba(0, 0, 0, 0.14) 0px 19px 29px 2px,
+    rgba(0, 0, 0, 0.12) 0px 7px 36px 6px;
+  --elevation-20:
+    rgba(0, 0, 0, 0.2) 0px 10px 13px -6px,
+    rgba(0, 0, 0, 0.14) 0px 20px 31px 3px, rgba(0, 0, 0, 0.12) 0px 8px 38px 7px;
+  --elevation-21:
+    rgba(0, 0, 0, 0.2) 0px 10px 13px -6px,
+    rgba(0, 0, 0, 0.14) 0px 21px 33px 3px, rgba(0, 0, 0, 0.12) 0px 8px 40px 7px;
+  --elevation-22:
+    rgba(0, 0, 0, 0.2) 0px 10px 14px -6px,
+    rgba(0, 0, 0, 0.14) 0px 22px 35px 3px, rgba(0, 0, 0, 0.12) 0px 8px 42px 7px;
+  --elevation-23:
+    rgba(0, 0, 0, 0.2) 0px 11px 14px -7px,
+    rgba(0, 0, 0, 0.14) 0px 23px 36px 3px, rgba(0, 0, 0, 0.12) 0px 9px 44px 8px;
+  --elevation-24:
+    rgba(0, 0, 0, 0.2) 0px 11px 15px -7px,
+    rgba(0, 0, 0, 0.14) 0px 24px 38px 3px, rgba(0, 0, 0, 0.12) 0px 9px 46px 8px;
+  --btn-elevation:
+    0px 6px 6px -3px rgba(255, 137, 6, 0.2),
+    0px 10px 14px 1px rgba(255, 137, 6, 0.14),
+    0px 4px 18px 3px rgba(255, 137, 6, 0.12);
+  --spacing: 15px;
+}
+
+[data-theme='dark'] {
+  --brand: #7d67cb;
+  --brand-shadow: rgba(125, 103, 203, 0.2);
+  /* backgrounds */
+  --bg-base: #0f0e17;
+  --bg-card: #1a1927;
+  --bg-elevated: #252436;
+  --bg-overlay: rgba(0, 0, 0, 0.6);
+  --bg-heading: rgba(101, 190, 166, 0.3);
+  /* text */
+  --text-primary: #fffffe;
+  --text-secondary: #a7a9be;
+  --text-muted: #5a5c73;
+  --text-disabled: #3d3e52;
+  --text-on-accent: #fffffe;
+  /* headlines */
+  --text-headline: #fffffe;
+  --text-subheadline: #a7a9be;
+  /* borders & outlines */
+  --border: #2e2f3e;
+  --border-hover: #4a4b62;
+  --border-focus: #ff8906;
+  --border-accent: #ff8906;
+  /* interactive */
+  --accent: #ff8906;
+  --accent-hover: #ffab4a;
+  --accent-muted: #2a1f0a;
+  --link: #ffab4a;
+  --link-hover: #ffcb85;
+  --highlight: #2a1f0a;
+  /* buttons */
+  --btn-bg: #ff8906;
+  --btn-bg-hover: #ffab4a;
+  --btn-border: #ff8906;
+  --btn-text: #0f0e17;
+  --btn-ghost-bg: transparent;
+  --btn-ghost-border: #a7a9be;
+  --btn-ghost-text: #fffffe;
+  /* states */
+  --focus: #ff8906;
+  --hover-bg: rgba(255, 137, 6, 0.12);
+  --error: #e8365d;
+  --error-muted: #2a0810;
+  --warning: #ff8906;
+  --success: #4caf88;
+  --success-muted: #0a2018;
+  /* decorative */
+  --color-a: #ff8906;
+  --color-b: #f25f4c;
+  --color-c: #e53170;
+  --icon: #a7a9be;
+  --icon-active: #ff8906;
+  --scrollbar: #2e2f3e;
+  --shadow:
+    rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  --elevation:
+    0px 6px 6px -3px rgba(211, 211, 211, 0.2),
+    0px 10px 14px 1px rgba(211, 211, 211, 0.14),
+    0px 4px 18px 3px rgba(211, 211, 211, 0.12);
+  // --btn-elevation:
+  // 	0px 6px 6px -3px rgba(255, 137, 6, 0.2),
+  // 	0px 10px 14px 1px rgba(255, 137, 6, 0.14),
+  // 	0px 4px 18px 3px rgba(255, 137, 6, 0.12);
+  --elevation-1:
+    rgba(255, 255, 255, 0.2) 0px 2px 1px -1px,
+    rgba(255, 255, 255, 0.14) 0px 1px 1px 0px,
+    rgba(255, 255, 255, 0.12) 0px 1px 3px 0px;
+  --elevation-2:
+    rgba(255, 255, 255, 0.2) 0px 3px 1px -2px,
+    rgba(255, 255, 255, 0.14) 0px 2px 2px 0px,
+    rgba(255, 255, 255, 0.12) 0px 1px 5px 0px;
+  --elevation-3:
+    rgba(255, 255, 255, 0.2) 0px 3px 3px -2px,
+    rgba(255, 255, 255, 0.14) 0px 3px 4px 0px,
+    rgba(255, 255, 255, 0.12) 0px 1px 8px 0px;
+  --elevation-4:
+    rgba(255, 255, 255, 0.2) 0px 2px 4px -1px,
+    rgba(255, 255, 255, 0.14) 0px 4px 5px 0px,
+    rgba(255, 255, 255, 0.12) 0px 1px 10px 0px;
+  --elevation-5:
+    rgba(255, 255, 255, 0.2) 0px 3px 5px -1px,
+    rgba(255, 255, 255, 0.14) 0px 5px 8px 0px,
+    rgba(255, 255, 255, 0.12) 0px 1px 14px 0px;
+  --elevation-6:
+    rgba(255, 255, 255, 0.2) 0px 3px 5px -1px,
+    rgba(255, 255, 255, 0.14) 0px 6px 10px 0px,
+    rgba(255, 255, 255, 0.12) 0px 1px 18px 0px;
+  --elevation-7:
+    rgba(255, 255, 255, 0.2) 0px 4px 5px -2px,
+    rgba(255, 255, 255, 0.14) 0px 7px 10px 1px,
+    rgba(255, 255, 255, 0.12) 0px 2px 16px 1px;
+  --elevation-8:
+    rgba(255, 255, 255, 0.2) 0px 5px 5px -3px,
+    rgba(255, 255, 255, 0.14) 0px 8px 10px 1px,
+    rgba(255, 255, 255, 0.12) 0px 3px 14px 2px;
+  --elevation-9:
+    rgba(255, 255, 255, 0.2) 0px 5px 6px -3px,
+    rgba(255, 255, 255, 0.14) 0px 9px 12px 1px,
+    rgba(255, 255, 255, 0.12) 0px 3px 16px 2px;
+  --elevation-10:
+    rgba(255, 255, 255, 0.2) 0px 6px 6px -3px,
+    rgba(255, 255, 255, 0.14) 0px 10px 14px 1px,
+    rgba(255, 255, 255, 0.12) 0px 4px 18px 3px;
+  --elevation-11:
+    rgba(255, 255, 255, 0.2) 0px 6px 7px -4px,
+    rgba(255, 255, 255, 0.14) 0px 11px 15px 1px,
+    rgba(255, 255, 255, 0.12) 0px 4px 20px 3px;
+  --elevation-12:
+    rgba(255, 255, 255, 0.2) 0px 7px 8px -4px,
+    rgba(255, 255, 255, 0.14) 0px 12px 17px 2px,
+    rgba(255, 255, 255, 0.12) 0px 5px 22px 4px;
+  --elevation-13:
+    rgba(255, 255, 255, 0.2) 0px 7px 8px -4px,
+    rgba(255, 255, 255, 0.14) 0px 13px 19px 2px,
+    rgba(255, 255, 255, 0.12) 0px 5px 24px 4px;
+  --elevation-14:
+    rgba(255, 255, 255, 0.2) 0px 7px 9px -4px,
+    rgba(255, 255, 255, 0.14) 0px 14px 21px 2px,
+    rgba(255, 255, 255, 0.12) 0px 5px 26px 4px;
+  --elevation-15:
+    rgba(255, 255, 255, 0.2) 0px 8px 9px -5px,
+    rgba(255, 255, 255, 0.14) 0px 15px 22px 2px,
+    rgba(255, 255, 255, 0.12) 0px 6px 28px 5px;
+  --elevation-16:
+    rgba(255, 255, 255, 0.2) 0px 8px 10px -5px,
+    rgba(255, 255, 255, 0.14) 0px 16px 24px 2px,
+    rgba(255, 255, 255, 0.12) 0px 6px 30px 5px;
+  --elevation-17:
+    rgba(255, 255, 255, 0.2) 0px 8px 11px -5px,
+    rgba(255, 255, 255, 0.14) 0px 17px 26px 2px,
+    rgba(255, 255, 255, 0.12) 0px 6px 32px 5px;
+  --elevation-18:
+    rgba(255, 255, 255, 0.2) 0px 9px 11px -5px,
+    rgba(255, 255, 255, 0.14) 0px 18px 28px 2px,
+    rgba(255, 255, 255, 0.12) 0px 7px 34px 6px;
+  --elevation-19:
+    rgba(255, 255, 255, 0.2) 0px 9px 12px -6px,
+    rgba(255, 255, 255, 0.14) 0px 19px 29px 2px,
+    rgba(255, 255, 255, 0.12) 0px 7px 36px 6px;
+  --elevation-20:
+    rgba(255, 255, 255, 0.2) 0px 10px 13px -6px,
+    rgba(255, 255, 255, 0.14) 0px 20px 31px 3px,
+    rgba(255, 255, 255, 0.12) 0px 8px 38px 7px;
+  --elevation-21:
+    rgba(255, 255, 255, 0.2) 0px 10px 13px -6px,
+    rgba(255, 255, 255, 0.14) 0px 21px 33px 3px,
+    rgba(255, 255, 255, 0.12) 0px 8px 40px 7px;
+  --elevation-22:
+    rgba(255, 255, 255, 0.2) 0px 10px 14px -6px,
+    rgba(255, 255, 255, 0.14) 0px 22px 35px 3px,
+    rgba(255, 255, 255, 0.12) 0px 8px 42px 7px;
+  --elevation-23:
+    rgba(255, 255, 255, 0.2) 0px 11px 14px -7px,
+    rgba(255, 255, 255, 0.14) 0px 23px 36px 3px,
+    rgba(255, 255, 255, 0.12) 0px 9px 44px 8px;
+  --elevation-24:
+    rgba(255, 255, 255, 0.2) 0px 11px 15px -7px,
+    rgba(255, 255, 255, 0.14) 0px 24px 38px 3px,
+    rgba(255, 255, 255, 0.12) 0px 9px 46px 8px;
 }
 
 * {
-	margin: 0;
-	padding: 0;
-	scroll-snap-align: start;
-	box-sizing: border-box;
-	scrollbar-width: none;
-	&::-webkit-scrollbar {
-		display: none;
-	}
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scrollbar-width: none;
 
-	input[type='number']::-webkit-inner-spin-button,
-	input[type='number']::-webkit-outer-spin-button {
-		-webkit-appearance: none;
-		margin: 0;
-	}
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
-	/* For Firefox */
-	input[type='number'] {
-		-moz-appearance: textfield;
-	}
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* For Firefox */
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
 }
 
 body {
-	margin: 0;
-	font-family: 'Roboto', sans-serif;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-	scroll-behavior: smooth;
-	scroll-snap-type: y mandatory;
-	background-color: lightgray;
+  width: 100vw;
+  height: 100vh;
+  font-family: 'Roboto', sans-serif;
+  overflow: hidden;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .responsive-h1 {
-	font-size: clamp(2rem, 3vw + 1rem, 4.5rem);
+  font-size: clamp(2rem, 3vw + 1rem, 4.5rem);
 }
 
 .responsive-h2 {
-	font-size: clamp(1.5rem, 2vw + 1rem, 3.5rem);
+  font-size: clamp(1.5rem, 2vw + 1rem, 3.5rem);
 }
 
 .responsive-h3 {
-	font-size: clamp(1.25rem, 1.5vw + 1rem, 2.5rem);
+  font-size: clamp(1.25rem, 1.5vw + 1rem, 2.5rem);
 }
 
 .responsive-h4 {
-	font-size: clamp(1.125rem, 1.25vw + 0.75rem, 2rem);
+  font-size: clamp(1.125rem, 1.25vw + 0.75rem, 2rem);
 }
 
 .responsive-h5 {
-	font-size: clamp(1rem, 1vw + 0.5rem, 1.5rem);
+  font-size: clamp(1rem, 1vw + 0.5rem, 1.5rem);
 }
 
 .responsive-h6 {
-	font-size: clamp(0.875rem, 0.75vw + 0.5rem, 1.25rem);
+  font-size: clamp(0.875rem, 0.75vw + 0.5rem, 1.25rem);
 }
 
 .responsive-p {
-	font-size: clamp(0.875rem, 0.5vw + 0.5rem, 1.125rem);
+  font-size: clamp(0.875rem, 0.5vw + 0.5rem, 1.125rem);
 }

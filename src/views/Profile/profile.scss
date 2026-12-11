@@ -1,0 +1,50 @@
+#profile {
+  height: fit-content;
+  min-height: calc(100vh - 56px);
+  display: flex;
+  flex-direction: column;
+
+  #profile-paper {
+    width: 100%;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+
+    .greeting-container {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      z-index: 5;
+      padding: 10px;
+
+      h4 {
+        font-family: 'Irish Grover', cursive;
+        color: whitesmoke;
+        text-shadow:
+          0 0 8px black,
+          0 0 20px black,
+          0 0 40px black;
+      }
+    }
+  }
+}
+
+@media only screen and (min-width: 600px) {
+  #profile {
+    min-height: calc(100vh - 64px);
+  }
+}
+
+@media only screen and (min-width: 700px) {
+}
+
+@media only screen and (min-width: 900px) {
+}
+
+@media only screen and (min-width: 1200px) {
+}
+
+@media only screen and (min-width: 1536px) {
+}

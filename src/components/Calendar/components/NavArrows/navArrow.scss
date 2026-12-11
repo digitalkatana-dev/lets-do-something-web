@@ -1,0 +1,16 @@
+.arrows {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-right: 5px;
+  .arrow-icon {
+    color: var(--icon);
+    border-radius: 50%;
+
+    &:hover {
+      cursor: pointer;
+      box-shadow: var(--elevation-5);
+    }
+  }
+}

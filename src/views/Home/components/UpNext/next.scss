@@ -1,0 +1,13 @@
+#up-next {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 20px;
+	text-align: center;
+	background-color: #84a59d;
+
+	h4 {
+		font-size: 1rem;
+		color: var(--text-on-accent);
+	}
+}

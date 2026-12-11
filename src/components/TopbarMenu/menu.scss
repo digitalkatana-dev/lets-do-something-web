@@ -1,0 +1,41 @@
+.menu {
+	width: 320px;
+	max-height: fit-content;
+	position: absolute;
+	top: -410px;
+	left: 2.5%;
+	padding: 20px;
+	z-index: 7;
+	background-color: var(--bg-base);
+	text-align: center;
+	transition: all 0.4s ease-in-out;
+
+	section {
+		margin-bottom: 5px;
+
+		h2 {
+			color: green;
+		}
+	}
+
+	form {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		margin-bottom: 10px;
+	}
+
+	.link {
+		cursor: pointer;
+	}
+
+	&.active {
+		top: 70px;
+	}
+}
+
+@media only screen and (min-width: 900px) {
+	.menu {
+		left: 4%;
+	}
+}

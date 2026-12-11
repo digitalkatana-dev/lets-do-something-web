@@ -1,0 +1,202 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Stack, Typography } from '@mui/material';
+import {
+  setIsPublic,
+  setRSVPOpen,
+  setEventType,
+  setEventTypeInput,
+  setEventTime,
+  setEventLoc,
+  setEventNote,
+  setInvitedGuestInput,
+  setSelectedLabel,
+} from '../../../../../../../../redux/slices/calendarSlice';
+import { tagStyle } from '../../../../../../../../util/helpers';
+import { labelClasses, typeOptions } from '../../../../../../../../util/data';
+import CelebrationIcon from '@mui/icons-material/Celebration';
+import DetailsIcon from '@mui/icons-material/Details';
+import EventIcon from '@mui/icons-material/Event';
+import MyLocationIcon from '@mui/icons-material/MyLocation';
+import EditNoteIcon from '@mui/icons-material/EditNote';
+import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
+import CheckIcon from '@mui/icons-material/Check';
+import Cropper from 'react-cropper';
+import dayjs from 'dayjs';
+import Switch from '../../../../../../../../components/Switch';
+import TextInput from '../../../../../../../../components/TextInput';
+
+const FormTab = () => {
+  const { activeUser } = useSelector((state) => state.user);
+  const { memorySuccess } = useSelector((state) => state.memory);
+  const calendarState = useSelector((state) => state.calendar);
+  const {
+    daySelected,
+    selectedEvent,
+    isPublic,
+    rsvpOpen,
+    eventType,
+    eventTypeInput,
+    eventTime,
+    eventLoc,
+    eventNote,
+    selectedLabel,
+    calendarErrors,
+  } = calendarState;
+  const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [cropped, setCropped] = useState(null);
+  const [warning, setWarning] = useState(false);
+  const isAfterCheck = dayjs(eventTime).isSameOrAfter(dayjs(daySelected));
+  const cropperRef = useRef(null);
+  const dispatch = useDispatch();
+
+  const isHost = selectedEvent?.createdBy?._id === activeUser?._id;
+  const isInvited =
+    (!isHost && selectedEvent?.invitedGuests?.includes(activeUser?._id)) ||
+    (!isHost && selectedEvent?.invitedGuests?.includes(activeUser?.email)) ||
+    (!isHost && selectedEvent?.invitedGuests?.includes(activeUser?.phone)) ||
+    (!isHost && selectedEvent?.isPublic);
+
+  const handleChange = (input, value) => {
+    const actionMap = {
+      public: setIsPublic,
+      available: setRSVPOpen,
+      type: setEventType,
+      other: setEventTypeInput,
+      time: setEventTime,
+      loc: setEventLoc,
+      notes: setEventNote,
+      label: setSelectedLabel,
+      guest: setInvitedGuestInput,
+    };
+
+    const action = actionMap[input];
+
+    action && dispatch(action(value));
+  };
+
+  const handleSuccess = useCallback(() => {
+    if (memorySuccess) {
+      setFile(null);
+      setPreview(null);
+      setCropped(null);
+    }
+  }, [memorySuccess]);
+
+  useEffect(() => {
+    handleSuccess();
+  }, [handleSuccess]);
+
+  return (
+    <form className='detail-form'>
+      <section className='detail-section alt'>
+        <Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
+          <Typography>Private</Typography>
+          <Switch
+            checked={isPublic}
+            onChange={() => handleChange('public', !isPublic)}
+            color='secondary'
+          />
+          <Typography>Public</Typography>
+        </Stack>
+      </section>
+      <section className='detail-section alt'>
+        <Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
+          <Typography>RSVP Closed</Typography>
+          <Switch
+            checked={rsvpOpen}
+            onChange={() => handleChange('available', !rsvpOpen)}
+            color='secondary'
+          />
+          <Typography>RSVP Open</Typography>
+        </Stack>
+      </section>
+      <section className='detail-section alt'>
+        <TextInput
+          select
+          variant='standard'
+          label='Event Type'
+          leftIcon={<CelebrationIcon className='icon' />}
+          selectOptions={typeOptions}
+          value={eventType}
+          onChange={(e) => handleChange('type', e.target.value)}
+          fullWidth
+        />
+        {eventType === 'Other' && (
+          <TextInput
+            style={{ marginTop: '15px' }}
+            variant='standard'
+            label='Other'
+            leftIcon={<DetailsIcon className='icon' />}
+            value={eventTypeInput}
+            onChange={(e) => handleChange('other', e.target.value)}
+            fullWidth
+          />
+        )}
+      </section>
+      <section className='detail-section'>
+        <EventIcon className='icon space' />
+        <h4>
+          {selectedEvent ? (
+            <>{dayjs(selectedEvent?.date).format('dddd, MMMM DD')}</>
+          ) : (
+            <>{dayjs(daySelected)?.format('dddd, MMMM DD')}</>
+          )}
+        </h4>
+      </section>
+      <section className='detail-section'>
+        <TextInput
+          type='time'
+          variant='standard'
+          label='Time'
+          value={eventTime}
+          onChange={(e) => handleChange('time', e.target.value)}
+          error={calendarErrors?.time}
+          helperText={calendarErrors?.time}
+          fullWidth
+        />
+      </section>
+      <section className='detail-section'>
+        <TextInput
+          variant='standard'
+          label='Location'
+          leftIcon={<MyLocationIcon className='icon' />}
+          value={eventLoc}
+          onChange={(e) => handleChange('loc', e.target.value)}
+          error={calendarErrors?.location}
+          helperText={calendarErrors?.location}
+          fullWidth
+        />
+      </section>
+      <section className='detail-section'>
+        <TextInput
+          variant='standard'
+          multiline
+          maxRows={5}
+          label='Notes'
+          leftIcon={<EditNoteIcon className='icon' />}
+          value={eventNote}
+          onChange={(e) => handleChange('notes', e.target.value)}
+          fullWidth
+        />
+      </section>
+      <section className='detail-section'>
+        <BookmarkBorderIcon className='icon space' />
+        <div className='tag-swatch'>
+          {labelClasses.map((item, i) => (
+            <span
+              key={i}
+              onClick={() => handleChange('label', item)}
+              style={tagStyle(item)}
+            >
+              {selectedLabel === item && <CheckIcon fontSize='4' />}
+            </span>
+          ))}
+        </div>
+      </section>
+    </form>
+  );
+};
+
+export default FormTab;

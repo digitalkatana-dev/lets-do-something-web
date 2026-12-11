@@ -1,0 +1,26 @@
+@use '../../styles/mixins' as *;
+
+#sidebar {
+	display: none;
+}
+
+@include from(970px) {
+	#sidebar {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		align-items: center;
+		padding: 2px 4px;
+		margin: 0 10px;
+
+		#grid-sm {
+			display: block;
+
+			.head-sm {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+		}
+	}
+}

@@ -1,93 +1,55 @@
-// import { IconButton, Tooltip } from '@mui/material';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-// import InstagramIcon from '@mui/icons-material/Instagram';
-// import LinkedInIcon from '@mui/icons-material/LinkedIn';
-// import FacebookIcon from '@mui/icons-material/Facebook';
 import EmailIcon from '@mui/icons-material/Email';
-// import CallIcon from '@mui/icons-material/Call';
 import CopyrightIcon from '@mui/icons-material/Copyright';
 import './footer.scss';
 
 const Footer = () => {
-	const { menuOpen } = useSelector((state) => state.nav);
-
 	return (
-		<footer className={menuOpen ? 'footer active' : 'footer'}>
-			{/* <div className='social-container'>
-				<p className='content'>Social</p>
+		<footer id='footer'>
+			<section className='contact'>
+				<h4>Contact Us At</h4>
 				<div className='divider' />
-				<div className='row'>
-					<Tooltip title='Instagram' placement='left-start'>
-						<IconButton
-							href='https://instagram.com/matchmakingnannyservices/'
-							target='_blank'
-							referrerPolicy='no-referrer'
+				<div className='icon-row'>
+					<EmailIcon className='footer-icon' />
+					<p className='email'>
+						<Link
+							className='link footer-link'
+							to='mailto:support@letsdosomething.net'
 						>
-							<InstagramIcon className='white-txt' />
-						</IconButton>
-					</Tooltip>
-					<Tooltip title='LinkedIn' placement='top'>
-						<IconButton
-							href='https://www.linkedin.com/in/kristin-rogers-97358b21a/'
-							target='_blank'
-							referrerPolicy='no-referrer'
-						>
-							<LinkedInIcon className='white-txt' />
-						</IconButton>
-					</Tooltip>
-					<Tooltip title='FaceBook' placement='right-start'>
-						<IconButton
-							href='https://www.facebook.com/profile.php?id=100090630715504'
-							target='_blank'
-							referrerPolicy='no-referrer'
-						>
-							<FacebookIcon className='white-txt' />
-						</IconButton>
-					</Tooltip>
+							support@letsdosomething.net
+						</Link>
+					</p>
 				</div>
-			</div> */}
-			<div className='contact'>
-				<p className='content white-txt'>Contact Us At</p>
+			</section>
+			<section className='info'>
+				<h4>Information</h4>
 				<div className='divider' />
-				{/* <div className='row contact-row'>
-					<CallIcon className='icon' />
-					<h4>619-540-9227</h4>
-				</div> */}
-				<h5 className='email'>
-					<EmailIcon className='icon' />
+				<p className='policy'>
 					<Link
-						className='link email-link white-txt'
-						to='mailto:support@letsdosomething.net'
-					>
-						support@letsdosomething.net
-					</Link>
-				</h5>
-			</div>
-			<div className='info'>
-				<p className='content'>Information</p>
-				<div className='divider' />
-				<h5 className='policy'>
-					<Link
-						className='link email-link white-txt'
+						className='link footer-link'
 						to='https://www.privacypolicies.com/live/9bb39cf2-9349-4e2a-aa8c-1d1197c67a62'
 						target='_blank'
 					>
 						Privacy Policy
 					</Link>
-				</h5>
-				<h5>
+				</p>
+			</section>
+			<section className='copyright'>
+				<div className='icon-row'>
 					<CopyrightIcon className='icon' />
-					2023{' '}
-					<Link
-						className='link email-link white-txt'
-						to='mailto:support@digitalkatana.dev'
-					>
-						digitalkatana.dev
-					</Link>{' '}
-					All Rights Reserved.
-				</h5>
-			</div>
+					<p className='footer-link'>
+						2026{' '}
+						<Link
+							className='link footer-link'
+							to='mailto:support@digitalkatana.dev'
+						>
+							digitalkatana.dev
+						</Link>{' '}
+						All Rights Reserved.
+					</p>
+				</div>
+			</section>
 		</footer>
 	);
 };

@@ -1,34 +1,40 @@
-import { Button, Paper } from '@mui/material';
-import { useDispatch, useSelector } from 'react-redux';
-import { processFriend } from '../../redux/slices/userSlice';
+import React from 'react';
+import { useSelector } from 'react-redux';
 import './userTemplate.scss';
+import Paper from '../../components/Paper';
+import Button from '../../components/Button';
 
-const UserTemplate = ({ data }) => {
-	const { _id, firstName, lastName, profilePic } = data;
-	const { activeUser } = useSelector((state) => state.user);
-	const dispatch = useDispatch();
-	const displayName = firstName + ' ' + lastName;
-	const isFriend = activeUser?.friends.some((item) => item._id === _id);
+const UserTemplate = ({ data, type, onClick }) => {
+  const { _id, firstName, lastName, profilePic } = data;
+  const { activeUser } = useSelector((state) => state.user);
+  const displayName = firstName + ' ' + lastName;
+  const isFriend = activeUser?.friends.some((item) => item._id === _id);
 
-	const handleFriend = () => {
-		dispatch(processFriend(_id));
-	};
+  let buttonText;
 
-	return (
-		<Paper className='user-template'>
-			<div className='user-image-container'>
-				<div className='user-image'>
-					<img src={profilePic} alt={displayName} />
-				</div>
-			</div>
-			<div className='user-details-container'>{displayName}</div>
-			<div className='user-action-container'>
-				<Button onClick={handleFriend}>
-					{isFriend ? 'Remove Friend' : 'Add Friend'}
-				</Button>
-			</div>
-		</Paper>
-	);
+  if (type === 'invite') {
+    buttonText = 'Remove Guest';
+  } else if (type === 'profile' || isFriend) {
+    buttonText = 'Remove Friend';
+  } else if (type === 'search') {
+    buttonText = 'Add Friend';
+  }
+
+  return (
+    <Paper className='user-template' elevation={5}>
+      <div className='user-image-container'>
+        <div className='user-image'>
+          <img src={profilePic} alt={displayName} />
+        </div>
+      </div>
+      <div className='user-details-container'>{displayName}</div>
+      <div className='user-action-container'>
+        <Button type='button' onClick={onClick}>
+          {buttonText}
+        </Button>
+      </div>
+    </Paper>
+  );
 };
 
 export default UserTemplate;

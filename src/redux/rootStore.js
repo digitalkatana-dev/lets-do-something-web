@@ -1,49 +1,57 @@
 import { configureStore } from '@reduxjs/toolkit';
 import {
-	persistStore,
-	persistReducer,
-	FLUSH,
-	REHYDRATE,
-	PAUSE,
-	PERSIST,
-	PURGE,
-	REGISTER,
+  persistReducer,
+  persistStore,
+  FLUSH,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+  REHYDRATE,
 } from 'redux-persist';
-import storage from 'redux-persist/lib/storage';
+import storage from 'redux-persist/lib/storage'; // ✅ correct (localStorage)
 import appReducer from './slices/appSlice';
 import userReducer from './slices/userSlice';
 import calendarReducer from './slices/calendarSlice';
-import navReducer from './slices/navSlice';
 import memoryReducer from './slices/memorySlice';
-import notificationReducer from './slices/notificationSlice';
 
-const userPersistConfig = {
-	key: 'user',
-	storage,
-	whitelist: ['activeUser'],
+const resolvedStorage = storage?.default || storage;
+
+const appPersistConfig = {
+  key: 'app',
+  storage: resolvedStorage,
+  whitelist: ['theme'],
 };
 
-const calendarPersistConfig = {
-	key: 'calendar',
-	storage,
-	whitelist: ['eventsAttending'],
+const userPersistConfig = {
+  key: 'user',
+  storage: resolvedStorage,
+  whitelist: ['activeUser', 'allUsers'],
+};
+
+const calPersistConfig = {
+  key: 'calendar',
+  storage: resolvedStorage,
+  whitelist: ['allEvents', 'currentEvents', 'daySelected', 'invitedGuests'],
 };
 
 export const store = configureStore({
-	reducer: {
-		app: appReducer,
-		user: persistReducer(userPersistConfig, userReducer),
-		calendar: persistReducer(calendarPersistConfig, calendarReducer),
-		nav: navReducer,
-		memory: memoryReducer,
-		notification: notificationReducer,
-	},
-	middleware: (getDefaultMiddleware) =>
-		getDefaultMiddleware({
-			serializableCheck: {
-				ignoreActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
-			},
-		}),
+  reducer: {
+    app: persistReducer(appPersistConfig, appReducer),
+    user: persistReducer(userPersistConfig, userReducer),
+    calendar: persistReducer(calPersistConfig, calendarReducer),
+    memory: memoryReducer,
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: [FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE],
+        ignoredPaths: ['user.allUsers'],
+      },
+      immutableCheck: {
+        ignoredPaths: ['user.allUsers'],
+      },
+    }),
 });
 
 export const persistor = persistStore(store);

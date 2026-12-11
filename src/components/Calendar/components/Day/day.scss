@@ -1,0 +1,118 @@
+@use '../../styles/mixins' as *;
+
+.day {
+  &.sm {
+    .cell {
+      width: 20px;
+      height: 20px;
+      border: none;
+      text-align: center;
+
+      span {
+        color: var(--text-subheadline) !important;
+      }
+
+      .today,
+      .selected-day {
+        @include day-badge;
+      }
+
+      .today {
+        background-color: var(--color-c);
+      }
+
+      .selected-day {
+        background-color: var(--color-b);
+      }
+
+      &:hover {
+        cursor: pointer;
+      }
+    }
+  }
+
+  &.lg {
+    border: 1px ridge var(--border);
+    cursor: pointer;
+    overflow: scroll;
+
+    p {
+      color: var(--text-subheadline);
+    }
+
+    .abv,
+    .date {
+      font-size: x-small;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    .unavailable {
+      border: 1px ridge var(--border);
+      // z-index: 1;
+      cursor: not-allowed;
+    }
+
+    .cell {
+      width: 35px;
+      height: 35px;
+      display: flex;
+      flex-direction: column;
+
+      header {
+        margin-top: 5px;
+        margin-left: 5px;
+      }
+
+      .abv {
+        color: var(--text-headline);
+        margin-bottom: 1px;
+      }
+
+      .today,
+      .selected-day {
+        @include day-badge;
+      }
+
+      .today {
+        background-color: var(--color-b);
+      }
+
+      .selected-day {
+        background-color: var(--color-c);
+      }
+
+      .events {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .day-event {
+        width: inherit;
+        outline: none;
+        border: none;
+        padding: 2px 5px;
+
+        .event-location {
+          font-size: xx-small;
+          overflow-x: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+
+          &.scrolled:hover {
+            text-indent: -54px;
+            transition: text-indent 5s linear;
+          }
+        }
+      }
+    }
+  }
+}
+// Large cells grow with the viewport.
+@each $breakpoint, $size in (350px: 48px, 400px: 50px, 500px: 54px) {
+  @include from($breakpoint) {
+    .day.lg .cell {
+      width: $size;
+      height: $size;
+    }
+  }
+}

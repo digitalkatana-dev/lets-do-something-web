@@ -1,3 +1,7 @@
 .base-btn {
-	margin: 0 5px;
+  margin: 0 5px;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
 }

@@ -1,0 +1,23 @@
+.action-btn {
+	display: flex;
+	align-items: center;
+	padding: 5px 10px;
+	margin: 5px 0;
+	color: var(--btn-text);
+	background-color: var(--btn-bg);
+	border: 3px inset var(--btn-border);
+	border-radius: 30px;
+	cursor: pointer;
+
+	&:hover {
+		box-shadow: var(--btn-elevation);
+	}
+
+	.action-btn-icon {
+		width: 20px;
+		height: 20px;
+		margin-right: 5px;
+		border-radius: 30px;
+		background-color: rgba($color: #000, $alpha: 0.8);
+	}
+}

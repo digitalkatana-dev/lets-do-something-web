@@ -1,12 +1,29 @@
-// .btn {
-// 	margin: 10px 0;
-// 	padding: 8px;
-// 	border-radius: 30px;
-// 	border: none;
-// 	color: whitesmoke;
-// 	background: #7d67cb;
+.btn {
+  padding: 10px 45px;
+  border-radius: 20px;
+  border: none;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.4s;
+  cursor: pointer;
 
-// 	&:hover {
-// 		background: #86ba90;
-// 	}
-// }
+  &.today-btn {
+    padding: 4px 6px;
+    margin-right: 5px;
+    font-size: x-small;
+    border: 3px inset var(--btn-border);
+  }
+
+  &:hover {
+    background-color: var(--btn-bg-hover);
+    box-shadow: var(--btn-elevation);
+  }
+
+  &:disabled {
+    background-color: lightgrey;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+}

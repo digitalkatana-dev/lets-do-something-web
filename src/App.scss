@@ -1,28 +1,24 @@
-.App {
-	text-align: center;
+.app {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  transition: background-color 0.4s ease-in-out;
 
-	.row {
-		display: flex;
-	}
+  .hide {
+    color: var(--hide) !important;
+  }
 
-	.white-txt {
-		color: whitesmoke !important;
-	}
+  .link {
+    text-decoration: none;
+    color: var(--link);
 
-	.visibility-icon {
-		color: grey;
-	}
-
-	.success {
-		color: green;
-	}
-
-	.link {
-		text-decoration: none;
-		color: steelblue;
-	}
-
-	.error {
-		color: red;
-	}
+    &:hover {
+      color: var(--link-hover);
+    }
+  }
 }

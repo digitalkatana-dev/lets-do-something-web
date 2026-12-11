@@ -1,0 +1,39 @@
+.event-template {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px ridge var(--border);
+  margin-bottom: 5px;
+
+  .event-info-container,
+  .rsvp-container,
+  .event-menu-btn-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .event-info-container {
+    flex: 1;
+    gap: 8px;
+
+    p {
+      font-size: 0.8rem;
+    }
+  }
+
+  .rsvp-container {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .event-menu-btn-container {
+    flex: 1;
+    align-items: end;
+
+    .event-menu-btn {
+      color: var(--text-primary);
+    }
+  }
+}

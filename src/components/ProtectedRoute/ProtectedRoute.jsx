@@ -1,14 +1,7 @@
-import { Navigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import React from 'react';
 
-const ProtectedRoute = ({ element }) => {
-	const { activeUser } = useSelector((state) => state.user);
-
-	if (!activeUser) {
-		return <Navigate to='/' />;
-	}
-
-	return element;
+const ProtectedRoute = () => {
+	return <div>ProtectedRoute</div>;
 };
 
 export default ProtectedRoute;

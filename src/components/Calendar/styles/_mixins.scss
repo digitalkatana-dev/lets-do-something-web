@@ -1,0 +1,17 @@
+@mixin from($width) {
+  @media only screen and (min-width: $width) {
+    @content;
+  }
+}
+
+// Round highlight behind today's and the selected date.
+@mixin day-badge {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-on-accent) !important;
+  font-weight: bolder;
+  border-radius: 100%;
+}
