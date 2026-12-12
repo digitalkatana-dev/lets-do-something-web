@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Stack } from '@mui/material';
 import { MuiFileInput } from 'mui-file-input';
@@ -6,7 +6,6 @@ import {
   setHeadcount,
   processRsvp,
   setSelectedEvent,
-  clearCalendarSuccess,
   clearCalendarErrors,
 } from '../../../../../../redux/slices/calendarSlice';
 import {
@@ -41,8 +40,9 @@ const GuestRsvpGroup = ({
   onAddMemory,
 }) => {
   const { activeUser } = useSelector((state) => state.user);
-  const { selectedEvent, headcount, calendarSuccess, calendarErrors } =
-    useSelector((state) => state.calendar);
+  const { selectedEvent, headcount, calendarErrors } = useSelector(
+    (state) => state.calendar,
+  );
   const [show, setShow] = useState(false);
   const dispatch = useDispatch();
   const currentDate = dayjs();
@@ -88,18 +88,6 @@ const GuestRsvpGroup = ({
     dispatch(processRsvp(buildRsvpData(sharedArgs)));
     setShow(false);
   };
-
-  const handleShow = useCallback(() => {
-    if (calendarSuccess === 'Your RSVP has been updated!') {
-      setTimeout(() => {
-        dispatch(clearCalendarSuccess());
-      }, 500);
-    }
-  }, [dispatch, calendarSuccess]);
-
-  useEffect(() => {
-    handleShow();
-  }, [handleShow]);
 
   return (
     <section className='rsvp-container'>

@@ -23,7 +23,6 @@ const ProfileTabs = ({ type, tab1data, tab2data }) => {
 
   const handleChange = (e, newValue) => {
     setValue(newValue);
-    // setActiveTab && setActiveTab(newValue === 0 ? tab1label : tab2label);
   };
 
   return (

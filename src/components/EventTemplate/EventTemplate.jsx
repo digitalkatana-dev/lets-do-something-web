@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Menu, MenuItem, Stack, Typography } from '@mui/material';
@@ -6,22 +6,22 @@ import { setDeleteData, openDelete } from '../../redux/slices/appSlice';
 import {
   setDaySelected,
   setSelectedEvent,
-  processRsvp,
   cancelRsvp,
-  updateEvent,
+  updateEventRsvpStatus,
   deleteEvent,
 } from '../../redux/slices/calendarSlice';
 import {
   getBackgroundColor,
   to12Hour,
   buildRsvpData,
+  buildRsvpStatusData,
 } from '../../util/helpers';
 import dayjs from 'dayjs';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 import UndoIcon from '@mui/icons-material/Undo';
-import RsvpIcon from '@mui/icons-material/Rsvp';
+import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import AddAPhotoIcon from '@mui/icons-material/AddAPhoto';
 import InfoIcon from '@mui/icons-material/Info';
 import './eventTemplate.scss';
@@ -31,9 +31,7 @@ import IconBtn from '../IconBtn';
 
 const EventTemplate = ({ data, type }) => {
   const { activeUser, allUsers } = useSelector((state) => state.user);
-  const { calendarSuccess } = useSelector((state) => state.calendar);
   const [anchorEl, setAnchorEl] = useState(null);
-  const [checked, setChecked] = useState(Boolean(data?.rsvpOpen));
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -50,7 +48,7 @@ const EventTemplate = ({ data, type }) => {
     (!isHost && data?.isPublic);
   // Today's events count as upcoming, not past.
   const isPast = dayjs().isAfter(dayjs(data?.date), 'day');
-  const rsvp = data?.attendees?.find((item) => item?._id === activeUser?._id);
+  const myRsvp = data?.attendees?.find((item) => item?._id === activeUser?._id);
 
   const openMenu = (e) => setAnchorEl(e.currentTarget);
   const closeMenu = () => setAnchorEl(null);
@@ -75,25 +73,30 @@ const EventTemplate = ({ data, type }) => {
     dispatch(
       setDeleteData({
         type: 'event',
-        action: deleteEvent({ event: data._id, user: activeUser?._id }),
+        action: deleteEvent(data._id),
       }),
     );
     dispatch(openDelete(true));
   };
 
   const handleRsvpClick = () => {
+    const day = dayjs(data.date).toString();
     closeMenu();
     const rsvpData = {
       ...data,
       rsvpUser: activeUser?._id,
     };
     dispatch(setSelectedEvent(rsvpData));
+    if (type === 'profile-attend') {
+      dispatch(setDaySelected({ day }));
+      navigate('/selected-day');
+    }
   };
 
   const handleCancelClick = () => {
     const sharedArgs = {
       selectedEvent: data,
-      headcount: rsvp.headcount,
+      headcount: myRsvp.headcount,
       cancel: true,
     };
     closeMenu();
@@ -101,19 +104,9 @@ const EventTemplate = ({ data, type }) => {
   };
 
   const updateRsvpStatus = () => {
-    setChecked(!checked);
-    dispatch(
-      updateEvent({ _id: data._id, user: activeUser?._id, rsvpOpen: !checked }),
-    );
+    const sharedArgs = { rsvpOpen: !data.rsvpOpen, selectedEvent: data };
+    dispatch(updateEventRsvpStatus(buildRsvpStatusData(sharedArgs)));
   };
-
-  useEffect(() => {
-    setChecked(Boolean(data?.rsvpOpen));
-  }, [data?.rsvpOpen]);
-
-  useEffect(() => {
-    if (calendarSuccess) dispatch(openDelete(false));
-  }, [calendarSuccess, dispatch]);
 
   return (
     <>
@@ -145,9 +138,9 @@ const EventTemplate = ({ data, type }) => {
                 >
                   <Typography>Closed</Typography>
                   <Switch
-                    checked={checked}
-                    color='secondary'
+                    checked={data.rsvpOpen}
                     onChange={updateRsvpStatus}
+                    color='secondary'
                   />
                   <Typography>Open</Typography>
                 </Stack>
@@ -203,8 +196,9 @@ const EventTemplate = ({ data, type }) => {
         )}
         {activeUser && isInvited && !isPast && (
           <MenuItem sx={{ color: 'forestgreen' }} onClick={handleRsvpClick}>
-            <Stack direction='row' sx={{ gap: 1 }}>
-              <RsvpIcon />
+            <Stack direction='row' sx={{ gap: 1, alignItems: 'center' }}>
+              <EventAvailableIcon />
+              RSVP
             </Stack>
           </MenuItem>
         )}

@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Alert, Box, Tabs, Tab } from '@mui/material';
 import {
   createEvent,
   updateEvent,
   processRsvp,
-  clearCalendarSuccess,
 } from '../../../../../../redux/slices/calendarSlice';
 import {
   buildCreateData,
@@ -98,26 +97,21 @@ const EventTabs = () => {
     }
   };
 
-  const handleCalendarSuccess = useCallback(() => {
+  useEffect(() => {
     if (
       calendarSuccess === 'Event created successfully!' ||
       calendarSuccess === 'Event updated successfully!'
     ) {
       setValue(0);
-      dispatch(clearCalendarSuccess());
     }
-  }, [calendarSuccess, dispatch]);
-
-  useEffect(() => {
-    handleCalendarSuccess();
-  }, [handleCalendarSuccess]);
+  }, [calendarSuccess]);
 
   return (
     <section id='event-tabs'>
       <Box className='label-container'>
         <Tabs value={value} onChange={handleChange} centered>
-          <Tab className='label' label='Create/Modify' {...a11yProps(0)} />
-          <Tab className='label' label='Invite' {...a11yProps(1)} />
+          <Tab label='Create/Modify' {...a11yProps(0)} className='label' />
+          <Tab label='Invite' {...a11yProps(1)} className='label' />
         </Tabs>
       </Box>
       <Box className='tab-container'>
