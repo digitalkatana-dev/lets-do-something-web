@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { Menu, MenuItem, Stack, Typography } from '@mui/material';
@@ -7,8 +7,6 @@ import {
   setDaySelected,
   setSelectedEvent,
   cancelRsvp,
-  updateEvent,
-  setRSVPOpen,
   updateEventRsvpStatus,
   deleteEvent,
 } from '../../redux/slices/calendarSlice';
