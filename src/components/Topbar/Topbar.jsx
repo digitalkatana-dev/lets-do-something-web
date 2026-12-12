@@ -1,30 +1,19 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Avatar, IconButton, Stack } from '@mui/material';
-import { setTheme, setMenuOpen } from '../../redux/slices/appSlice';
+import { setMenuOpen } from '../../redux/slices/appSlice';
 import { logout } from '../../redux/slices/userSlice';
 import MenuIcon from '@mui/icons-material/Menu';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import HomeIcon from '@mui/icons-material/Home';
 import LogoutIcon from '@mui/icons-material/Logout';
-import LightModeIcon from '@mui/icons-material/LightMode';
-import DarkModeIcon from '@mui/icons-material/DarkMode';
-import Switch from '../Switch';
 import './topbar.scss';
 
 const Topbar = () => {
   const { theme, menuOpen } = useSelector((state) => state.app);
   const { activeUser } = useSelector((state) => state.user);
   const dispatch = useDispatch();
-  const location = useLocation();
-
-  const path = location.pathname.split('/')[1];
-
-  const handleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    dispatch(setTheme(newTheme));
-  };
 
   const handleMenu = () => {
     dispatch(setMenuOpen(!menuOpen));
@@ -78,16 +67,6 @@ const Topbar = () => {
               <LogoutIcon htmlColor='red' />
             </Link>
           </>
-        )}
-        {activeUser && path === 'profile' && (
-          <Stack direction='row' alignItems='center'>
-            <LightModeIcon />
-            <Switch
-              checked={theme === 'light' ? false : true}
-              onChange={handleTheme}
-            />
-            <DarkModeIcon />
-          </Stack>
         )}
       </section>
     </nav>

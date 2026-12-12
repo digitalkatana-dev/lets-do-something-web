@@ -80,9 +80,11 @@
 // }
 
 // export default App;
-import React from 'react';
-import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { openDelete, setDeleteData } from './redux/slices/appSlice';
+import { clearCalendarSuccess } from './redux/slices/calendarSlice';
 import PrimaryLayout from './layouts/PrimaryLayout';
 import Home from './views/Home';
 import SelectedDate from './views/SelectedDate';
@@ -92,6 +94,19 @@ import './App.scss';
 
 function App() {
   const { theme, deleteOpen } = useSelector((state) => state.app);
+  const { calendarSuccess } = useSelector((state) => state.calendar);
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (!calendarSuccess) return;
+
+    if (calendarSuccess === 'Event deleted successfully!') {
+      dispatch(openDelete(false));
+      dispatch(setDeleteData(null));
+    }
+
+    dispatch(clearCalendarSuccess());
+  }, [calendarSuccess, dispatch]);
 
   return (
     <div className='app' data-theme={theme}>

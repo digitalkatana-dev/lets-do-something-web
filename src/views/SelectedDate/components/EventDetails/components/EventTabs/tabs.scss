@@ -4,7 +4,23 @@
   flex-direction: column;
 
   .label-container {
-    height: fit-content;
+    .label {
+      width: 50%;
+      color: var(--text-muted);
+
+      &.Mui-selected {
+        color: var(--brand);
+      }
+
+      &:hover {
+        color: var(--brand);
+        background-color: var(--brand-shadow);
+      }
+    }
+
+    .MuiTabs-indicator {
+      background-color: var(--brand);
+    }
   }
 
   .tab-container {

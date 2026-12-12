@@ -3,7 +3,6 @@ import {
   createAsyncThunk,
   createSlice,
 } from '@reduxjs/toolkit';
-import { setDeleteData } from './appSlice';
 import { getUser, updateActiveUser } from './userSlice';
 import { getMonth, DEFAULT_TIME } from '../../util/helpers';
 import { labelClasses, typeOptions } from '../../util/data';
@@ -141,11 +140,33 @@ export const removeInvitedGuest = createAsyncThunk(
 export const updateEvent = createAsyncThunk(
   'calendar/update_event',
   async (data, { rejectWithValue, dispatch }) => {
+    const { eventId, ...others } = data;
     try {
-      const res = await doSomethingApi.put(`/api/events/update`, data);
-      const { userProfile, ...others } = res.data;
+      const res = await doSomethingApi.put(
+        `/api/events/${eventId}/update`,
+        others,
+      );
+      const { userProfile, ...eventData } = res.data;
       dispatch(updateActiveUser(userProfile));
-      return { ...others };
+      return eventData;
+    } catch (err) {
+      return rejectWithValue(err.response.data);
+    }
+  },
+);
+
+export const updateEventRsvpStatus = createAsyncThunk(
+  'calendar/update_event_rsvp_status',
+  async (data, { rejectWithValue, dispatch }) => {
+    const { eventId, ...others } = data;
+    try {
+      const res = await doSomethingApi.put(
+        `/api/events/${eventId}/update`,
+        others,
+      );
+      const { userProfile, ...eventData } = res.data;
+      dispatch(updateActiveUser(userProfile));
+      return eventData;
     } catch (err) {
       return rejectWithValue(err.response.data);
     }
@@ -190,14 +211,12 @@ export const cancelRsvp = createAsyncThunk(
 
 export const deleteEvent = createAsyncThunk(
   'calendar/delete_event',
-  async (eventInfo, { rejectWithValue, dispatch }) => {
+  async (data, { rejectWithValue, dispatch }) => {
     try {
-      const res = await doSomethingApi.delete(`/api/events/${eventInfo.event}`);
-      const { activeUser, ...others } = res.data;
-      dispatch(setSelectedEvent(null));
-      dispatch(setDeleteData(null));
-      dispatch(updateActiveUser(activeUser));
-      return { ...others };
+      const res = await doSomethingApi.delete(`/api/events/${data}/delete`);
+      const { userProfile, ...others } = res.data;
+      dispatch(updateActiveUser(userProfile));
+      return others;
     } catch (err) {
       return rejectWithValue(err.response.data);
     }
@@ -530,13 +549,13 @@ export const calendarSlice = createSlice({
       })
       .addCase(updateEvent.fulfilled, (state, action) => {
         const { updated, events, currents, success } = action.payload;
-        state.loading = false;
-        state.calendarSuccess = success;
-        state.allEvents = events;
-        state.currentEvents = currents;
         const optionMatch = typeOptions.find(
           (item) => item.value === updated.type,
         );
+        state.loading = false;
+        state.allEvents = events;
+        state.currentEvents = currents;
+        state.selectedEvent = updated;
         state.isPublic = updated?.isPublic;
         state.rsvpOpen = updated?.rsvpOpen;
         state.eventType = optionMatch ? updated?.type : 'Other';
@@ -546,8 +565,25 @@ export const calendarSlice = createSlice({
         state.eventNote = updated?.notes;
         state.selectedLabel = updated?.label;
         state.invitedGuests = updated?.invitedGuests;
+        state.calendarSuccess = success;
+        state.calendarErrors = null;
       })
       .addCase(updateEvent.rejected, (state, action) => {
+        state.loading = false;
+        state.calendarErrors = action.payload;
+      })
+      .addCase(updateEventRsvpStatus.pending, (state) => {
+        state.loading = true;
+        state.calendarErrors = false;
+      })
+      .addCase(updateEventRsvpStatus.fulfilled, (state, action) => {
+        state.loading = false;
+        state.allEvents = action.payload.events;
+        state.currentEvents = action.payload.currents;
+        state.calendarSuccess = action.payload.success;
+        state.calendarErrors = null;
+      })
+      .addCase(updateEventRsvpStatus.rejected, (state, action) => {
         state.loading = false;
         state.calendarErrors = action.payload;
       })
@@ -595,7 +631,7 @@ export const calendarSlice = createSlice({
         state.allEvents = action.payload.events;
         state.currentEvents = action.payload.currents;
         state.calendarSuccess = action.payload.success;
-        state.open = false;
+        state.selectedEvent = null;
       })
       .addCase(deleteEvent.rejected, (state, action) => {
         state.loading = false;

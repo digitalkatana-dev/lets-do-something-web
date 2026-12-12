@@ -157,9 +157,9 @@ export const buildUpdateData = ({
   selectedLabel,
   invitedGuests,
 }) => ({
-  _id: selectedEvent._id,
+  eventId: selectedEvent._id,
   ...(isPublic !== selectedEvent.isPublic && { isPublic }),
-  ...(isPublic && rsvpOpen !== selectedEvent.rsvpOpen && { rsvpOpen }),
+  ...(rsvpOpen !== selectedEvent.rsvpOpen && { rsvpOpen }),
   ...(eventType !== selectedEvent.type && {
     type: eventType === 'other' ? eventTypeInput : eventType,
   }),
@@ -170,6 +170,11 @@ export const buildUpdateData = ({
   ...(!arrayMatch(invitedGuests, selectedEvent.invitedGuests) && {
     invitedGuests,
   }),
+});
+
+export const buildRsvpStatusData = ({ selectedEvent, rsvpOpen }) => ({
+  eventId: selectedEvent._id,
+  rsvpOpen,
 });
 
 export const buildRsvpData = ({ selectedEvent, headcount, cancel }) => ({
