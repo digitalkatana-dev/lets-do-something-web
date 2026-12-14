@@ -7,11 +7,16 @@ import {
   processRsvp,
 } from '../../../../../../redux/slices/calendarSlice';
 import {
+  createMemory,
+  clearMemorySuccess,
+} from '../../../../../../redux/slices/memorySlice';
+import {
   buildCreateData,
   buildUpdateData,
   buildRsvpData,
   objectMatch,
 } from '../../../../../../util/helpers';
+import dayjs from 'dayjs';
 import Panel from './components/Panel';
 import FormTab from './components/FormTab';
 import InviteTab from './components/InviteTab';
@@ -20,6 +25,7 @@ import './tabs.scss';
 
 const EventTabs = () => {
   const { activeUser } = useSelector((state) => state.user);
+  const { memorySuccess } = useSelector((state) => state.memory);
   const calendarState = useSelector((state) => state.calendar);
   const {
     open,
@@ -40,7 +46,16 @@ const EventTabs = () => {
   } = calendarState;
   const [value, setValue] = useState(0);
   const [warning, setWarning] = useState(false);
+  const [file, setFile] = useState(null);
+  const [preview, setPreview] = useState(null);
+  const [cropped, setCropped] = useState(null);
   const dispatch = useDispatch();
+  const isAfterCheck = selectedEvent
+    ? dayjs(selectedEvent?.date).isSameOrAfter(dayjs(daySelected))
+    : false;
+  const isBeforeCheck = selectedEvent
+    ? dayjs(selectedEvent?.date).isBefore(dayjs(daySelected))
+    : false;
 
   const isHost = selectedEvent?.createdBy?._id === activeUser?._id;
   const isAttending = eventsAttending?.some(
@@ -97,6 +112,21 @@ const EventTabs = () => {
     }
   };
 
+  const handleAddMemory = () => {
+    const fileName = `${file.name.split('.')[0]}--${
+      new Date().toISOString().split('T')[0]
+    }`;
+
+    cropped.toBlob((blob) => {
+      let memory = new FormData();
+      memory.append('memory', blob, fileName);
+      memory.append('date', selectedEvent?.date);
+      memory.append('location', selectedEvent?.location);
+      memory.append('eventId', selectedEvent._id);
+      dispatch(createMemory(memory));
+    });
+  };
+
   useEffect(() => {
     if (
       calendarSuccess === 'Event created successfully!' ||
@@ -105,6 +135,17 @@ const EventTabs = () => {
       setValue(0);
     }
   }, [calendarSuccess]);
+
+  useEffect(() => {
+    if (memorySuccess) {
+      setFile(null);
+      setPreview(null);
+      setCropped(null);
+      setTimeout(() => {
+        dispatch(clearMemorySuccess());
+      }, 1500);
+    }
+  }, [memorySuccess, dispatch]);
 
   return (
     <section id='event-tabs'>
@@ -116,34 +157,53 @@ const EventTabs = () => {
       </Box>
       <Box className='tab-container'>
         <Panel value={value} index={0} className='panel'>
-          <FormTab />
+          <FormTab
+            file={file}
+            setFile={setFile}
+            preview={preview}
+            setPreview={setPreview}
+            cropped={cropped}
+            setCropped={setCropped}
+          />
         </Panel>
         <Panel value={value} index={1} className='panel'>
           <InviteTab />
         </Panel>
       </Box>
       <div className='event-action-container'>
-        {warning ? (
-          <Alert
-            severity='warning'
-            action={
-              <div className='warning-action-container'>
-                <Button onClick={() => setWarning(false)}>Cancel</Button>
-                <Button onClick={handleSubmit}>Proceed</Button>
-              </div>
-            }
-          >
-            Don't forget to invite friends!
-          </Alert>
-        ) : (
+        {selectedEvent && isAfterCheck ? (
           <Button
-            disabled={isSubmitDisabled()}
-            width='150px'
+            disabled={!file}
             btnClass='event-submit-btn'
-            onClick={handleSubmit}
+            onClick={handleAddMemory}
           >
-            Submit
+            Upload Memory
           </Button>
+        ) : (
+          <>
+            {warning ? (
+              <Alert
+                severity='warning'
+                action={
+                  <div className='warning-action-container'>
+                    <Button onClick={() => setWarning(false)}>Cancel</Button>
+                    <Button onClick={handleSubmit}>Proceed</Button>
+                  </div>
+                }
+              >
+                Don't forget to invite friends!
+              </Alert>
+            ) : (
+              <Button
+                disabled={isSubmitDisabled()}
+                width='150px'
+                btnClass='event-submit-btn'
+                onClick={handleSubmit}
+              >
+                Submit
+              </Button>
+            )}
+          </>
         )}
       </div>
     </section>

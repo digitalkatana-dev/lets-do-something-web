@@ -64,6 +64,7 @@ const GuestRsvpGroup = ({
 
   const isSubmitDisabled = () => {
     if (!isAttending) return !headcount;
+    if (isAttending && headcount == myRsvp.headcount) return true;
   };
 
   const handleEditClick = () => {

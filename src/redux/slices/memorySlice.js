@@ -7,12 +7,10 @@ import doSomethingApi from '../../api/doSomethingApi';
 
 export const createMemory = createAsyncThunk(
   'memory/create_new_memory',
-  async (data, { rejectWithValue, dispatch }) => {
+  async (data, { rejectWithValue }) => {
     try {
-      const res = await doSomethingApi.post('/memories', data);
-      const { success } = res.data;
-      success && dispatch(getMemories());
-      return success;
+      const res = await doSomethingApi.post('/api/memories', data);
+      return res.data;
     } catch (err) {
       return rejectWithValue(err.response.data);
     }
@@ -38,9 +36,9 @@ const initialState = memoryAdapter.getInitialState({
   location: '',
   eventId: '',
   memory: null,
-  allMemories: null,
-  success: null,
-  errors: null,
+  allMemories: [],
+  memorySuccess: null,
+  memoryErrors: null,
 });
 
 export const memorySlice = createSlice({
@@ -57,29 +55,35 @@ export const memorySlice = createSlice({
       state.eventId = action.payload;
     },
     clearMemorySuccess: (state) => {
-      state.success = null;
+      state.memorySuccess = null;
     },
     clearMemoryErrors: (state) => {
-      state.errors = null;
+      state.memoryErrors = null;
     },
   },
   extraReducers: (builder) => {
     builder
       .addCase(createMemory.pending, (state) => {
         state.loading = true;
-        state.errors = null;
+        state.memoryErrors = null;
       })
       .addCase(createMemory.fulfilled, (state, action) => {
         state.loading = false;
-        state.success = action.payload;
+        state.memory = action.payload.newMemory;
+        state.allMemories = action.payload.memories;
+        state.success = action.payload.success;
+        state.date = '';
+        state.location = '';
+        state.eventId = '';
+        state.memoryErrors = null;
       })
       .addCase(createMemory.rejected, (state, action) => {
         state.loading = false;
-        state.errors = action.payload;
+        state.memoryErrors = action.payload;
       })
       .addCase(getMemories.pending, (state) => {
         state.loading = true;
-        state.errors = null;
+        state.memoryErrors = null;
       })
       .addCase(getMemories.fulfilled, (state, action) => {
         state.loading = false;
@@ -87,7 +91,7 @@ export const memorySlice = createSlice({
       })
       .addCase(getMemories.rejected, (state, action) => {
         state.loading = false;
-        state.errors = action.payload;
+        state.memoryErrors = action.payload;
       })
       .addCase('user/logout', () => initialState);
   },

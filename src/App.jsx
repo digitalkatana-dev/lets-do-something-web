@@ -91,6 +91,8 @@ import SelectedDate from './views/SelectedDate';
 import Profile from './views/Profile';
 import DeleteDialog from './components/DeleteDialog';
 import './App.scss';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
 
 function App() {
   const { theme, deleteOpen } = useSelector((state) => state.app);

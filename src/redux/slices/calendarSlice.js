@@ -73,18 +73,6 @@ export const sendReminders = createAsyncThunk(
   },
 );
 
-export const inviteSingle = createAsyncThunk(
-  'calendar/send_invite',
-  async (eventInfo, { rejectWithValue }) => {
-    try {
-      const res = await doSomethingApi.post('/api/events/invite', eventInfo);
-      return res.data;
-    } catch (err) {
-      return rejectWithValue(err.response.data);
-    }
-  },
-);
-
 export const findGuest = createAsyncThunk(
   'calendar/find_guest',
   async (guestInfo, { rejectWithValue }) => {
@@ -97,37 +85,14 @@ export const findGuest = createAsyncThunk(
   },
 );
 
-export const findAndInvite = createAsyncThunk(
-  'calendar/find_and_invite',
-  async (data, { rejectWithValue, dispatch }) => {
-    const { creator, ...others } = data;
-    try {
-      const res = await doSomethingApi.post(
-        '/api/users/find-and-invite',
-        others,
-      );
-      const { success, updatedEvent } = res.data;
-      if (success) {
-        dispatch(getUser(creator));
-        dispatch(getInvitedEvents(creator));
-        dispatch(setSelectedEvent(updatedEvent));
-      }
-      return res.data;
-    } catch (err) {
-      return rejectWithValue(err.response.data);
-    }
-  },
-);
-
-export const removeInvitedGuest = createAsyncThunk(
-  'calendar/remove_invited',
+export const invitationHandler = createAsyncThunk(
+  'calendar/handle_invite',
   async (data, { rejectWithValue, dispatch }) => {
     const { eventId, guest } = data;
     try {
-      const res = await doSomethingApi.put(
-        `/api/events/${eventId}/guests`,
+      const res = await doSomethingApi.put(`/api/events/${eventId}/guests`, {
         guest,
-      );
+      });
       const { userProfile, ...others } = res.data;
       dispatch(updateActiveUser(userProfile));
       return { ...others };
@@ -361,11 +326,16 @@ export const calendarSlice = createSlice({
       state.invitedGuestInput = action.payload;
     },
     addRemoveFriendGuestList: (state, action) => {
-      const onList = state.invitedGuests.includes(action.payload._id);
+      const checkData =
+        typeof action.payload === 'string'
+          ? action.payload
+          : action.payload._id;
+      const onList = state.invitedGuests.includes(checkData);
       state.invitedGuests = onList
-        ? state.invitedGuests.filter((guest) => guest !== action.payload._id)
-        : [...state.invitedGuests, action.payload._id];
+        ? state.invitedGuests.filter((guest) => guest !== checkData)
+        : [...state.invitedGuests, checkData];
       state.selectedFriend = null;
+      state.invitedGuestInput = '';
     },
     clearSelectedDay: (state) => {
       state.daySelected = null;
@@ -483,18 +453,6 @@ export const calendarSlice = createSlice({
         state.loading = false;
         state.calendarErrors = action.payload;
       })
-      .addCase(inviteSingle.pending, (state) => {
-        state.loading = true;
-        state.calendarErrors = null;
-      })
-      .addCase(inviteSingle.fulfilled, (state, action) => {
-        state.loading = false;
-        state.calendarSuccess = action.payload;
-      })
-      .addCase(inviteSingle.rejected, (state, action) => {
-        state.loading = false;
-        state.calendarErrors = action.payload;
-      })
       .addCase(findGuest.pending, (state) => {
         state.loading = true;
         state.calendarErrors = null;
@@ -515,23 +473,11 @@ export const calendarSlice = createSlice({
         state.loading = false;
         state.calendarErrors = action.payload;
       })
-      .addCase(findAndInvite.pending, (state) => {
+      .addCase(invitationHandler.pending, (state) => {
         state.loading = true;
         state.calendarErrors = null;
       })
-      .addCase(findAndInvite.fulfilled, (state, action) => {
-        state.loading = false;
-        state.calendarSuccess = action.payload.success;
-      })
-      .addCase(findAndInvite.rejected, (state, action) => {
-        state.loading = false;
-        state.calendarErrors = action.payload;
-      })
-      .addCase(removeInvitedGuest.pending, (state) => {
-        state.loading = true;
-        state.calendarErrors = null;
-      })
-      .addCase(removeInvitedGuest.fulfilled, (state, action) => {
+      .addCase(invitationHandler.fulfilled, (state, action) => {
         state.loading = false;
         state.selectedEvent = action.payload.updated;
         state.allEvents = action.payload.events;
@@ -539,7 +485,7 @@ export const calendarSlice = createSlice({
         state.calendarSuccess = action.payload.success;
         state.calendarErrors = null;
       })
-      .addCase(removeInvitedGuest.rejected, (state, action) => {
+      .addCase(invitationHandler.rejected, (state, action) => {
         state.loading = false;
         state.calendarErrors = action.payload;
       })

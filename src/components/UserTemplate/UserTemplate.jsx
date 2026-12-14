@@ -5,10 +5,17 @@ import Paper from '../../components/Paper';
 import Button from '../../components/Button';
 
 const UserTemplate = ({ data, type, onClick }) => {
-  const { _id, firstName, lastName, profilePic } = data;
   const { activeUser } = useSelector((state) => state.user);
-  const displayName = firstName + ' ' + lastName;
-  const isFriend = activeUser?.friends.some((item) => item._id === _id);
+  const displayName =
+    typeof data === 'string' ? data : `${data.firstName} ${data.lastName}`;
+  const imgSrc =
+    typeof data === 'string'
+      ? 'http://localhost:3005/api/assets/avatars/avatar_26.jpg'
+      : data?.profilePic;
+  const isFriend =
+    typeof data !== 'string'
+      ? activeUser?.friends.some((item) => item._id === data?._id)
+      : false;
 
   let buttonText;
 
@@ -24,7 +31,7 @@ const UserTemplate = ({ data, type, onClick }) => {
     <Paper className='user-template' elevation={5}>
       <div className='user-image-container'>
         <div className='user-image'>
-          <img src={profilePic} alt={displayName} />
+          <img src={imgSrc} alt={displayName} />
         </div>
       </div>
       <div className='user-details-container'>{displayName}</div>

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Stack, Typography } from '@mui/material';
+import { MuiFileInput } from 'mui-file-input';
 import {
   setIsPublic,
   setRSVPOpen,
@@ -21,12 +22,22 @@ import MyLocationIcon from '@mui/icons-material/MyLocation';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import BookmarkBorderIcon from '@mui/icons-material/BookmarkBorder';
 import CheckIcon from '@mui/icons-material/Check';
+import CancelIcon from '@mui/icons-material/Cancel';
 import Cropper from 'react-cropper';
 import dayjs from 'dayjs';
 import Switch from '../../../../../../../../components/Switch';
 import TextInput from '../../../../../../../../components/TextInput';
+import IconBtn from '../../../../../../../../components/IconBtn';
+import Button from '../../../../../../../../components/Button';
 
-const FormTab = () => {
+const FormTab = ({
+  file,
+  preview,
+  cropped,
+  setFile,
+  setPreview,
+  setCropped,
+}) => {
   const { activeUser } = useSelector((state) => state.user);
   const { memorySuccess } = useSelector((state) => state.memory);
   const calendarState = useSelector((state) => state.calendar);
@@ -43,11 +54,12 @@ const FormTab = () => {
     selectedLabel,
     calendarErrors,
   } = calendarState;
-  const [file, setFile] = useState(null);
-  const [preview, setPreview] = useState(null);
-  const [cropped, setCropped] = useState(null);
-  const [warning, setWarning] = useState(false);
-  const isAfterCheck = dayjs(eventTime).isSameOrAfter(dayjs(daySelected));
+  const isAfterCheck = selectedEvent
+    ? dayjs(selectedEvent?.date).isSameOrAfter(dayjs(daySelected))
+    : false;
+  const isBeforeCheck = selectedEvent
+    ? dayjs(selectedEvent?.date).isBefore(dayjs(daySelected))
+    : false;
   const cropperRef = useRef(null);
   const dispatch = useDispatch();
 
@@ -57,6 +69,11 @@ const FormTab = () => {
     (!isHost && selectedEvent?.invitedGuests?.includes(activeUser?.email)) ||
     (!isHost && selectedEvent?.invitedGuests?.includes(activeUser?.phone)) ||
     (!isHost && selectedEvent?.isPublic);
+
+  const onCrop = () => {
+    const cropper = cropperRef.current?.cropper;
+    setCropped(cropper.getCroppedCanvas());
+  };
 
   const handleChange = (input, value) => {
     const actionMap = {
@@ -76,17 +93,26 @@ const FormTab = () => {
     action && dispatch(action(value));
   };
 
-  const handleSuccess = useCallback(() => {
-    if (memorySuccess) {
-      setFile(null);
+  const handleFileChange = (selectedFile) => {
+    setFile(selectedFile);
+
+    if (selectedFile) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setPreview(reader.result);
+      };
+      reader.readAsDataURL(selectedFile);
+    } else {
       setPreview(null);
       setCropped(null);
     }
-  }, [memorySuccess]);
+  };
 
-  useEffect(() => {
-    handleSuccess();
-  }, [handleSuccess]);
+  const handleClearFile = () => {
+    setFile(null);
+    setPreview(null);
+    setCropped(null);
+  };
 
   return (
     <form className='detail-form'>
@@ -195,6 +221,36 @@ const FormTab = () => {
           ))}
         </div>
       </section>
+      {isAfterCheck && (
+        <section className='detail-section alt'>
+          <MuiFileInput
+            placeholder='Click to Upload Memory'
+            size='small'
+            margin='dense'
+            variant='standard'
+            fullWidth
+            value={file}
+            onChange={handleFileChange}
+          />
+          <div className='img-preview-container'>
+            {preview && (
+              <>
+                <IconBtn className='clear-file' onClick={handleClearFile}>
+                  <CancelIcon className='clear-icon' />
+                </IconBtn>
+                <Cropper
+                  src={preview}
+                  initialAspectRatio={16 / 9}
+                  guides={false}
+                  background={false}
+                  crop={onCrop}
+                  ref={cropperRef}
+                />
+              </>
+            )}
+          </div>
+        </section>
+      )}
     </form>
   );
 };

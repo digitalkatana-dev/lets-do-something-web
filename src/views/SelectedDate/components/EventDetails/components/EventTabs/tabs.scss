@@ -27,13 +27,11 @@
     height: inherit;
     display: flex;
     flex-direction: column;
-    // background-color: orange;
 
     .panel {
       flex: 1;
       display: flex;
       flex-direction: column;
-      //   background-color: dodgerblue;
 
       .detail-form,
       .invite-tab {
@@ -44,6 +42,21 @@
         padding: 20px;
         padding-bottom: 0;
         gap: 10px;
+      }
+
+      .detail-form {
+        .img-preview-container {
+          width: inherit;
+          position: relative;
+
+          .clear-file {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            color: var(--error);
+            z-index: 500;
+          }
+        }
       }
 
       .invite-tab {

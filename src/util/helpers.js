@@ -275,22 +275,61 @@ const digitsOnly = (value) =>
     .replace(/\D/g, '')
     .slice(-10);
 
+// export const createDisplayList = ({ invitedGuests = [], allUsers = [] }) => {
+//   const invited = new Set(invitedGuests.map(clean));
+//   const invitedPhones = new Set(
+//     invitedGuests.map(digitsOnly).filter((d) => d.length >= 7),
+//   );
+
+//   return allUsers.filter((user) => {
+//     const email = clean(user.email);
+//     const phone = digitsOnly(user.phone);
+
+//     return (
+//       invited.has(clean(user._id)) ||
+//       (email && invited.has(email)) ||
+//       (phone.length >= 7 && invitedPhones.has(phone))
+//     );
+//   });
+// };
+
 export const createDisplayList = ({ invitedGuests = [], allUsers = [] }) => {
   const invited = new Set(invitedGuests.map(clean));
   const invitedPhones = new Set(
     invitedGuests.map(digitsOnly).filter((d) => d.length >= 7),
   );
 
-  return allUsers.filter((user) => {
+  // Every identifier that belongs to a known user
+  const userKeys = new Set();
+  const userPhones = new Set();
+
+  const matchedUsers = allUsers.filter((user) => {
+    const id = clean(user._id);
     const email = clean(user.email);
     const phone = digitsOnly(user.phone);
+    const hasPhone = phone.length >= 7;
+
+    if (id) userKeys.add(id);
+    if (email) userKeys.add(email);
+    if (hasPhone) userPhones.add(phone);
 
     return (
-      invited.has(clean(user._id)) ||
+      invited.has(id) ||
       (email && invited.has(email)) ||
-      (phone.length >= 7 && invitedPhones.has(phone))
+      (hasPhone && invitedPhones.has(phone))
     );
   });
+
+  // Invited entries that don't match any user, returned exactly as stored
+  const unmatchedGuests = invitedGuests.filter((guest) => {
+    const key = clean(guest);
+    const phone = digitsOnly(guest);
+    return (
+      key && !userKeys.has(key) && !(phone.length >= 7 && userPhones.has(phone))
+    );
+  });
+
+  return [...matchedUsers, ...unmatchedGuests];
 };
 
 export const isUserAttending = (event, user) =>
