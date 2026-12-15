@@ -35,21 +35,27 @@ const calPersistConfig = {
   whitelist: ['allEvents', 'currentEvents', 'daySelected', 'invitedGuests'],
 };
 
+const memoryPersistConfig = {
+  key: 'memory',
+  storage: resolvedStorage,
+  whitelist: ['allMemories'],
+};
+
 export const store = configureStore({
   reducer: {
     app: persistReducer(appPersistConfig, appReducer),
     user: persistReducer(userPersistConfig, userReducer),
     calendar: persistReducer(calPersistConfig, calendarReducer),
-    memory: memoryReducer,
+    memory: persistReducer(memoryPersistConfig, memoryReducer),
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
       serializableCheck: {
         ignoredActions: [FLUSH, PAUSE, PERSIST, PURGE, REGISTER, REHYDRATE],
-        ignoredPaths: ['user.allUsers'],
+        ignoredPaths: ['user.allUsers', 'app.deleteData'],
       },
       immutableCheck: {
-        ignoredPaths: ['user.allUsers'],
+        ignoredPaths: ['user.allUsers', 'app.deleteData'],
       },
     }),
 });

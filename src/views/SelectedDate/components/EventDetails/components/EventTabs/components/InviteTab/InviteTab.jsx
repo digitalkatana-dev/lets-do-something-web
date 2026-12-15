@@ -12,7 +12,8 @@ import {
 import {
   setSelectedFriend,
   addRemoveFriendGuestList,
-  removeInvitedGuest,
+  invitationHandler,
+  setInvitedGuestInput,
 } from '../../../../../../../../redux/slices/calendarSlice';
 import { createDisplayList } from '../../../../../../../../util/helpers';
 import AddBoxIcon from '@mui/icons-material/AddBox';
@@ -32,21 +33,41 @@ const InviteTab = () => {
   );
   const dispatch = useDispatch();
 
+  const hanleChange = (e) => {
+    dispatch(setInvitedGuestInput(e.target.value));
+  };
+
   const handleSelectFriend = (value) => {
     dispatch(setSelectedFriend(value));
   };
 
   const handleAddSelected = () => {
-    dispatch(addRemoveFriendGuestList(selectedFriend));
+    if (selectedEvent) {
+      const data = {
+        eventId: selectedEvent._id,
+        guest: selectedFriend?._id,
+      };
+      dispatch(invitationHandler(data));
+    } else {
+      let data;
+
+      if (selectedFriend) {
+        data = selectedFriend;
+      } else {
+        data = { _id: invitedGuestInput };
+      }
+
+      dispatch(addRemoveFriendGuestList(data));
+    }
   };
 
-  const handleRemoveGuest = (guest) => {
+  const handleGuestInvitation = (guest) => {
     if (selectedEvent) {
       const data = {
         eventId: selectedEvent._id,
         guest: guest._id,
       };
-      dispatch(removeInvitedGuest(data));
+      dispatch(invitationHandler(data));
     } else {
       dispatch(addRemoveFriendGuestList(guest));
     }
@@ -105,11 +126,13 @@ const InviteTab = () => {
             value={invitedGuestInput}
             fullWidth
             leftIcon={<PersonAddIcon className='icon' />}
+            onChange={hanleChange}
           />
           <IconBtn
             tooltip='Add Guest'
             placement='top'
             disabled={!invitedGuestInput}
+            onClick={handleAddSelected}
           >
             <AddBoxIcon
               className={`add-icon${!invitedGuestInput ? ' disabled' : ''}`}
@@ -140,14 +163,23 @@ const InviteTab = () => {
             </ListItem>
           )}
           {displayList.length > 0 &&
-            displayList.map((guest) => (
-              <UserTemplate
-                key={guest?._id}
-                data={guest}
-                type='invite'
-                onClick={() => handleRemoveGuest(guest)}
-              />
-            ))}
+            displayList.map((guest) =>
+              typeof guest === 'string' ? (
+                <UserTemplate
+                  key={guest}
+                  data={guest}
+                  type='invite'
+                  onClick={() => handleGuestInvitation(guest)}
+                />
+              ) : (
+                <UserTemplate
+                  key={guest?._id}
+                  data={guest}
+                  type='invite'
+                  onClick={() => handleGuestInvitation(guest)}
+                />
+              ),
+            )}
         </Box>
       </section>
     </main>
