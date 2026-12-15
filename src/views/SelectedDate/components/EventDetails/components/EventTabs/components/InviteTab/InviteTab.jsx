@@ -92,7 +92,7 @@ const InviteTab = () => {
                       <Avatar
                         src={
                           item.profilePic ||
-                          'http://localhost:3005/api/assets/avatars/avatar_26.jpg'
+                          'https://dosomething-backend.onrender.com/api/assets/avatars/avatar_26.jpg'
                         }
                         alt='guest'
                       />

@@ -17,7 +17,9 @@ const Carousel = ({ memories }) => {
     <Slider {...settings} className='slide' autoplay>
       {memories?.map((item) => {
         const displayName = `${item?.createdBy?.firstName} ${item?.createdBy?.lastName}`;
-        const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3005';
+        const API_URL =
+          import.meta.env.VITE_API_URL ??
+          'https://dosomething-backend.onrender.com';
         const imageUrl = item.image?.startsWith('http')
           ? item.image // old Cloudinary records
           : `${API_URL}${item.image}`;

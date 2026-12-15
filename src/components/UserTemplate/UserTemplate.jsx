@@ -10,7 +10,7 @@ const UserTemplate = ({ data, type, onClick }) => {
     typeof data === 'string' ? data : `${data.firstName} ${data.lastName}`;
   const imgSrc =
     typeof data === 'string'
-      ? 'http://localhost:3005/api/assets/avatars/avatar_26.jpg'
+      ? 'https://dosomething-backend.onrender.com/api/assets/avatars/avatar_26.jpg'
       : data?.profilePic;
   const isFriend =
     typeof data !== 'string'
