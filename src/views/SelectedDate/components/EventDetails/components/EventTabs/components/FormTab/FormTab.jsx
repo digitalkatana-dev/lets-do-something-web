@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { MuiFileInput } from 'mui-file-input';
 import {
   setIsPublic,
@@ -13,7 +13,11 @@ import {
   setInvitedGuestInput,
   setSelectedLabel,
 } from '../../../../../../../../redux/slices/calendarSlice';
-import { tagStyle } from '../../../../../../../../util/helpers';
+import { forgetMemory } from '../../../../../../../../redux/slices/memorySlice';
+import {
+  tagStyle,
+  filterEventMemories,
+} from '../../../../../../../../util/helpers';
 import { labelClasses, typeOptions } from '../../../../../../../../util/data';
 import CelebrationIcon from '@mui/icons-material/Celebration';
 import DetailsIcon from '@mui/icons-material/Details';
@@ -39,7 +43,7 @@ const FormTab = ({
   setCropped,
 }) => {
   const { activeUser } = useSelector((state) => state.user);
-  const { memorySuccess } = useSelector((state) => state.memory);
+  const { allMemories, memorySuccess } = useSelector((state) => state.memory);
   const calendarState = useSelector((state) => state.calendar);
   const {
     daySelected,
@@ -62,8 +66,11 @@ const FormTab = ({
     : false;
   const cropperRef = useRef(null);
   const dispatch = useDispatch();
-
   const isHost = selectedEvent?.createdBy?._id === activeUser?._id;
+  const eventMemories = useMemo(
+    () => filterEventMemories({ allMemories, selectedEvent }),
+    [allMemories, selectedEvent],
+  );
   const isInvited =
     (!isHost && selectedEvent?.invitedGuests?.includes(activeUser?._id)) ||
     (!isHost && selectedEvent?.invitedGuests?.includes(activeUser?.email)) ||
@@ -112,6 +119,10 @@ const FormTab = ({
     setFile(null);
     setPreview(null);
     setCropped(null);
+  };
+
+  const handleForgetMemory = (id) => {
+    dispatch(forgetMemory(id));
   };
 
   return (
@@ -249,6 +260,21 @@ const FormTab = ({
               </>
             )}
           </div>
+        </section>
+      )}
+      {isAfterCheck && !preview && eventMemories?.length > 0 && (
+        <section className='memory-management-container'>
+          {allMemories.map((mem) => (
+            <div key={mem._id} className='mem-wrapper'>
+              <IconBtn
+                className='mem-del-btn'
+                onClick={() => handleForgetMemory(mem._id)}
+              >
+                <CancelIcon />
+              </IconBtn>
+              <img src={mem.image} alt='' />
+            </div>
+          ))}
         </section>
       )}
     </form>

@@ -30,7 +30,7 @@ const Carousel = ({ memories }) => {
             target='_blank'
             rel='noreferrer'
           >
-            <div className='pic-warpper'>
+            <div className='pic-wrapper'>
               <img src={imageUrl} alt='test' />
               <div className='overlay'>
                 <h5>{item.location + ' ' + item.date}</h5>

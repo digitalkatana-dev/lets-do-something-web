@@ -275,24 +275,6 @@ const digitsOnly = (value) =>
     .replace(/\D/g, '')
     .slice(-10);
 
-// export const createDisplayList = ({ invitedGuests = [], allUsers = [] }) => {
-//   const invited = new Set(invitedGuests.map(clean));
-//   const invitedPhones = new Set(
-//     invitedGuests.map(digitsOnly).filter((d) => d.length >= 7),
-//   );
-
-//   return allUsers.filter((user) => {
-//     const email = clean(user.email);
-//     const phone = digitsOnly(user.phone);
-
-//     return (
-//       invited.has(clean(user._id)) ||
-//       (email && invited.has(email)) ||
-//       (phone.length >= 7 && invitedPhones.has(phone))
-//     );
-//   });
-// };
-
 export const createDisplayList = ({ invitedGuests = [], allUsers = [] }) => {
   const invited = new Set(invitedGuests.map(clean));
   const invitedPhones = new Set(
@@ -334,6 +316,14 @@ export const createDisplayList = ({ invitedGuests = [], allUsers = [] }) => {
 
 export const isUserAttending = (event, user) =>
   Boolean(user?._id && event?.attendees?.some(({ _id }) => _id === user._id));
+
+export const filterEventMemories = ({ allMemories, selectedEvent }) => {
+  if (!allMemories || !selectedEvent) return [];
+  const memories = allMemories?.filter(
+    (mem) => mem.event === selectedEvent?._id,
+  );
+  return memories ?? [];
+};
 
 // export const thirdSunday = (year, month) => {
 // 	const date = new Date(year, month, 1, 12);

@@ -80,11 +80,12 @@
 // }
 
 // export default App;
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { openDelete, setDeleteData } from './redux/slices/appSlice';
 import { clearCalendarSuccess } from './redux/slices/calendarSlice';
+import { getMemories } from './redux/slices/memorySlice';
 import PrimaryLayout from './layouts/PrimaryLayout';
 import Home from './views/Home';
 import SelectedDate from './views/SelectedDate';
@@ -94,10 +95,13 @@ import './App.scss';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 
+const MEMORY_REFRESH_MS = 45 * 60 * 1000;
+
 function App() {
   const { theme, deleteOpen } = useSelector((state) => state.app);
   const { calendarSuccess } = useSelector((state) => state.calendar);
   const dispatch = useDispatch();
+  const lastFetchRef = useRef(0);
 
   useEffect(() => {
     if (!calendarSuccess) return;
@@ -109,6 +113,33 @@ function App() {
 
     dispatch(clearCalendarSuccess());
   }, [calendarSuccess, dispatch]);
+
+  useEffect(() => {
+    const refresh = () => {
+      if (document.hidden) return;
+      lastFetchRef.current = Date.now();
+      dispatch(getMemories());
+    };
+
+    // On return to tab, refresh only if the data is at least 45 min old
+    const handleVisibility = () => {
+      if (
+        !document.hidden &&
+        Date.now() - lastFetchRef.current >= MEMORY_REFRESH_MS
+      ) {
+        refresh();
+      }
+    };
+
+    refresh();
+    const id = setInterval(refresh, MEMORY_REFRESH_MS);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      clearInterval(id);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [dispatch]);
 
   return (
     <div className='app' data-theme={theme}>

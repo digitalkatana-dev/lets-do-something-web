@@ -19,9 +19,21 @@ export const createMemory = createAsyncThunk(
 
 export const getMemories = createAsyncThunk(
   'memory/get_memories',
-  async (data, { rejectWithValue, dispatch }) => {
+  async (_, { rejectWithValue }) => {
     try {
-      const res = await doSomethingApi.get('/memories');
+      const res = await doSomethingApi.get('/api/memories');
+      return res.data;
+    } catch (err) {
+      return rejectWithValue(err.response.data);
+    }
+  },
+);
+
+export const forgetMemory = createAsyncThunk(
+  'memory/forget_memory',
+  async (data, { rejectWithValue }) => {
+    try {
+      const res = await doSomethingApi.delete(`/api/memories/${data}/delete`);
       return res.data;
     } catch (err) {
       return rejectWithValue(err.response.data);
@@ -71,7 +83,7 @@ export const memorySlice = createSlice({
         state.loading = false;
         state.memory = action.payload.newMemory;
         state.allMemories = action.payload.memories;
-        state.success = action.payload.success;
+        state.memorySuccess = action.payload.success;
         state.date = '';
         state.location = '';
         state.eventId = '';
@@ -88,8 +100,23 @@ export const memorySlice = createSlice({
       .addCase(getMemories.fulfilled, (state, action) => {
         state.loading = false;
         state.allMemories = action.payload;
+        state.memoryErrors = null;
       })
       .addCase(getMemories.rejected, (state, action) => {
+        state.loading = false;
+        state.memoryErrors = action.payload;
+      })
+      .addCase(forgetMemory.pending, (state) => {
+        state.loading = true;
+        state.memoryErrors = null;
+      })
+      .addCase(forgetMemory.fulfilled, (state, action) => {
+        state.loading = false;
+        state.allMemories = action.payload.allMemories;
+        state.memorySuccess = action.payload.success;
+        state.memoryErrors = null;
+      })
+      .addCase(forgetMemory.rejected, (state, action) => {
         state.loading = false;
         state.memoryErrors = action.payload;
       })
