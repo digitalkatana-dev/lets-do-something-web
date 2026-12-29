@@ -14,7 +14,9 @@ const PrimaryLayout = ({ children }) => {
     <Container id='primary-layout' maxWidth='xl'>
       <Topbar />
       <TopbarMenu />
-      <main id='layout-content'>{children}</main>
+      <main id='layout-content' style={mobileStyle}>
+        {children}
+      </main>
     </Container>
   );
 };
