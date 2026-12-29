@@ -1,63 +1,63 @@
 #footer {
-	height: fit-content;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	padding: 20px;
-	background-color: var(--brand);
-	color: var(--text-on-accent);
-	transition: background-color 0.4s ease-in-out;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px;
+  background-color: var(--brand);
+  color: var(--text-on-accent);
+  transition: background-color 0.4s ease-in-out;
 
-	section {
-		margin-bottom: 7px;
+  section {
+    margin-bottom: 7px;
 
-		&.contact,
-		&.info,
-		&.copyright {
-			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			align-items: center;
+    &.contact,
+    &.info,
+    &.copyright {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
 
-			.divider {
-				display: none;
-			}
+      .divider {
+        display: none;
+      }
 
-			.icon-row {
-				display: flex;
-				align-items: center;
-				gap: 7px;
-			}
+      .icon-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
 
-			.footer-link {
-				color: var(--text-on-accent);
-				font-size: 13px;
-				font-weight: 200;
-			}
-		}
-	}
+      .footer-link {
+        color: var(--text-on-accent);
+        font-size: 13px;
+        font-weight: 200;
+      }
+    }
+  }
 }
 
 @media only screen and (min-width: 900px) {
-	#footer {
-		flex-direction: row;
-		justify-content: space-around;
-		align-items: center;
+  #footer {
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
 
-		section {
-			&.contact,
-			&.info,
-			&.copyright {
-				align-items: flex-start;
+    section {
+      &.contact,
+      &.info,
+      &.copyright {
+        align-items: flex-start;
 
-				.divider {
-					width: 60%;
-					display: block;
-					margin: 5px 0 10px 0;
-					align-self: flex-start;
-					border-bottom: 2px solid var(--text-on-accent);
-				}
-			}
-		}
-	}
+        .divider {
+          width: 60%;
+          display: block;
+          margin: 5px 0 10px 0;
+          align-self: flex-start;
+          border-bottom: 2px solid var(--text-on-accent);
+        }
+      }
+    }
+  }
 }
